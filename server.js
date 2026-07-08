@@ -83,7 +83,10 @@ async function flushToSheet() {
     const res = await fetch(APPS_SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ token: CHAT_API_SECRET, messages: unsynced }),
+      body: JSON.stringify({ 
+        action: "chatFlush", 
+        token: CHAT_API_SECRET, 
+        messages: unsynced }),
     });
     const data = await res.json();
     if (data.success) {
